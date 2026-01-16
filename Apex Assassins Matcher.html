@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Assassins - Find Your People</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+        }
+
+        .tagline {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #38bdf8;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .profile-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            height: fit-content;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .profile-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-header p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .profile-section {
+            margin-bottom: 20px;
+        }
+
+        .profile-section h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #38bdf8;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .matches-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .match-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .match-card:hover {
+            border-color: rgba(56, 189, 248, 0.6);
+            background: rgba(30, 41, 59, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.15);
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .match-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 3px;
+        }
+
+        .match-info p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .compatibility-score {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .score-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        .score-label {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .why-match {
+            background: rgba(56, 189, 248, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 3px solid #38bdf8;
+        }
+
+        .why-match p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .match-skills {
+            margin-bottom: 15px;
+        }
+
+        .match-skills p {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+
+        .match-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-connect {
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            color: #0f172a;
+            grid-column: 1 / 2;
+        }
+
+        .btn-connect:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-learn {
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            grid-column: 2 / 3;
+        }
+
+        .btn-learn:hover {
+            background: rgba(56, 189, 248, 0.3);
+            border-color: rgba(56, 189, 248, 0.6);
+        }
+
+        .btn-skip {
+            background: rgba(148, 163, 184, 0.1);
+            color: #94a3b8;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            grid-column: 3 / 4;
+        }
+
+        .btn-skip:hover {
+            background: rgba(148, 163, 184, 0.2);
+            border-color: rgba(148, 163, 184, 0.5);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-box {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+            border-top: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #0f172a;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .modal-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #38bdf8;
+        }
+
+        .modal-content p {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            color: #0f172a;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .share-section {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .share-section h3 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .share-link {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 12px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            word-break: break-all;
+            margin-bottom: 10px;
+            font-family: monospace;
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            color: #0f172a;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-copy:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Apex Assassins</h1>
+            <p>Find Your People. Achieve Your Goals.</p>
+        </header>
+
+        <div class="tagline">Smart Matching Engine - Find Your Perfect Connection</div>
+
+        <div class="share-section">
+            <h3>🔗 Share This Prototype</h3>
+            <div class="share-link" id="shareLink">https://apex-assassins-matcher.netlify.app</div>
+            <button class="btn-copy" onclick="copyLink()">📋 Copy Link</button>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-box">
+                <div class="stat-number">1,247</div>
+                <div class="stat-label">Community Members</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">89%</div>
+                <div class="stat-label">Match Success Rate</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">342</div>
+                <div class="stat-label">Active Partnerships</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- User Profile -->
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="avatar">👤</div>
+                    <h2 id="userName">Alex Rivera</h2>
+                    <p>Tech Entrepreneur | San Francisco, CA</p>
+                </div>
+
+                <div class="profile-section">
+                    <h3>Your Skills</h3>
+                    <div>
+                        <span class="badge">Product Strategy</span>
+                        <span class="badge">AI/ML</span>
+                        <span class="badge">Fundraising</span>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>Looking For</h3>
+                    <div>
+                        <span class="badge">Growth Marketing</span>
+                        <span class="badge">Design</span>
+                        <span class="badge">Community Building</span>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>Your Goals</h3>
+                    <p style="color: #cbd5e1; line-height: 1.6;">Scale my startup to 10M users in 18 months. Build a world-class team. Create social impact.</p>
+                </div>
+
+                <button class="btn btn-connect" style="width: 100%;" onclick="updateProfile()">Change Profile →</button>
+            </div>
+
+            <!-- Matches -->
+            <div class="matches-section" id="matchesContainer">
+                <!-- Matches will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💡 This is a working prototype. Real matches powered by AI-driven compatibility engine.</p>
+        </div>
+    </div>
+
+    <!-- Modal for actions -->
+    <div class="modal" id="actionModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Connection Sent!</h2>
+            <p id="modalMessage">Your connection request has been sent. They'll see your profile and can respond within 24 hours.</p>
+            <button class="modal-btn" onclick="closeModal()">Got It</button>
+        </div>
+    </div>
+
+    <script>
+        // Sample match data with AI reasoning
+        const matches = [
+            {
+                id: 1,
+                name: "Sarah Chen",
+                title: "Design Lead & Brand Strategist",
+                location: "Oakland, CA",
+                emoji: "🎨",
+                score: 94,
+                reason: "Sarah's design expertise + brand strategy aligns perfectly with your growth goals. She's looking for a co-founder to scale a product, and your AI/ML skills are exactly what she needs.",
+                skills: ["Product Design", "Branding", "User Research", "Figma"],
+                matchedOn: ["Growth Strategy", "Startup Scaling", "Team Building"]
+            },
+            {
+                id: 2,
+                name: "Marcus Johnson",
+                title: "Growth Marketing Specialist",
+                location: "San Francisco, CA",
+                emoji: "📈",
+                score: 89,
+                reason: "Marcus has scaled 3 startups to acquisition. Your product vision + his growth tactics = explosive combo. He's specifically looking for AI founders to work with.",
+                skills: ["Growth Hacking", "Content Marketing", "Analytics", "B2B Sales"],
+                matchedOn: ["Startup Scaling", "User Acquisition", "Community Growth"]
+            },
+            {
+                id: 3,
+                name: "Dr. Priya Patel",
+                title: "AI/ML Engineer & Researcher",
+                location: "Berkeley, CA",
+                emoji: "🤖",
+                score: 87,
+                reason: "Priya is deep in AI research with 2 published papers. While she doesn't have startup experience, she's looking to commercialize her research. Your fundraising skills + her tech = powerful.",
+                skills: ["Machine Learning", "Python", "Research", "Data Science"],
+                matchedOn: ["AI/ML Development", "Innovation", "Research-to-Market"]
+            },
+            {
+                id: 4,
+                name: "James Wilson",
+                title: "Community Manager & Operations Lead",
+                location: "San Francisco, CA",
+                emoji: "🤝",
+                score: 84,
+                reason: "James has built communities from 0 to 100K+ members. Your 'Find Your People' vision needs someone like him. He's excited to work on mission-driven projects.",
+                skills: ["Community Building", "Operations", "Event Management", "Engagement"],
+                matchedOn: ["Community Development", "Social Impact", "Scaling Operations"]
+            }
+        ];
+
+        let currentMatchIndex = 0;
+
+        function renderMatch(index) {
+            const match = matches[index];
+            const container = document.getElementById('matchesContainer');
+            
+            container.innerHTML = `
+                <div class="match-card">
+                    <div class="match-header">
+                        <div class="match-info">
+                            <h3>${match.emoji} ${match.name}</h3>
+                            <p>${match.title}</p>
+                            <p style="font-size: 0.85rem; color: #64748b;">📍 ${match.location}</p>
+                        </div>
+                        <div class="compatibility-score">
+                            <div class="score-number">${match.score}%</div>
+                            <div class="score-label">Match</div>
+                        </div>
+                    </div>
+
+                    <div class="why-match">
+                        <p><strong>Why you match:</strong> ${match.reason}</p>
+                    </div>
+
+                    <div class="match-skills">
+                        <p><strong>Their Skills:</strong></p>
+                        ${match.skills.map(skill => `<span class="skill-badge">${skill}</span>`).join('')}
+                    </div>
+
+                    <div class="match-skills">
+                        <p><strong>Aligned Interests:</strong></p>
+                        ${match.matchedOn.map(interest => `<span class="skill-badge">${interest}</span>`).join('')}
+                    </div>
+
+                    <div class="match-actions">
+                        <button class="btn btn-connect" onclick="sendConnection('${match.name}')">✓ Connect</button>
+                        <button class="btn btn-learn" onclick="learnMore('${match.name}')">📋 Learn More</button>
+                        <button class="btn btn-skip" onclick="skipMatch()">→ Skip</button>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px; color: #64748b;">
+                    Match ${index + 1} of ${matches.length}
+                </div>
+            `;
+
+            currentMatchIndex = index;
+        }
+
+        function sendConnection(name) {
+            document.getElementById('modalTitle').textContent = `Connected with ${name}!`;
+            document.getElementById('modalMessage').textContent = `You've sent a connection request to ${name}. Check your messages to start building together!`;
+            document.getElementById('actionModal').classList.add('active');
+            setTimeout(() => skipMatch(), 1500);
+        }
+
+        function learnMore(name) {
+            document.getElementById('modalTitle').textContent = `${name}'s Full Profile`;
+            document.getElementById('modalMessage').textContent = `This would show their full profile, portfolio, testimonials, and previous projects. Coming in the full version!`;
+            document.getElementById('actionModal').classList.add('active');
+        }
+
+        function skipMatch() {
+            if (currentMatchIndex < matches.length - 1) {
+                renderMatch(currentMatchIndex + 1);
+            } else {
+                document.getElementById('modalTitle').textContent = `That's All for Today!`;
+                document.getElementById('modalMessage').textContent = `You've reviewed all available matches. Check back tomorrow for fresh connections!`;
+                document.getElementById('actionModal').classList.add('active');
+            }
+            closeModal();
+        }
+
+        function closeModal() {
+            document.getElementById('actionModal').classList.remove('active');
+        }
+
+        function updateProfile() {
+            const profiles = [
+                { name: "Alex Rivera", title: "Tech Entrepreneur | San Francisco, CA" },
+                { name: "Jordan Lee", title: "Product Designer | Remote" },
+                { name: "Casey Morgan", title: "Community Builder | Oakland, CA" }
+            ];
+            const random = Math.floor(Math.random() * profiles.length);
+            document.getElementById('userName').textContent = profiles[random].name;
+            document.querySelector('.profile-header p').textContent = profiles[random].title;
+            
+            document.getElementById('modalTitle').textContent = `Profile Updated`;
+            document.getElementById('modalMessage').textContent = `Your profile has been updated. You'll see different matches that align with your new profile!`;
+            document.getElementById('actionModal').classList.add('active');
+            
+            setTimeout(() => {
+                closeModal();
+                currentMatchIndex = 0;
+                renderMatch(0);
+            }, 1000);
+        }
+
+        function copyLink() {
+            const link = document.getElementById('shareLink').textContent;
+            navigator.clipboard.writeText(link).then(() => {
+                alert('Link copied to clipboard! 🎉');
+            }).catch(() => {
+                alert('Copy failed. Please try manually selecting the link.');
+            });
+        }
+
+        // Initialize on page load
+        renderMatch(0);
+    </script>
+</body>
+</html>
